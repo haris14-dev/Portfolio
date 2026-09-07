@@ -38,13 +38,13 @@ export default function ProjectThumbnail({
           src={thumbnail}
           alt={`${title} thumbnail`}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover group-hover:brightness-110 transition-all duration-300"
+          className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500"
         />
       )}
 
       {/* Overlay Gradient */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
         variants={{
           initial: { opacity: 0.3 },
           hover: { opacity: 0.6 },
@@ -56,19 +56,19 @@ export default function ProjectThumbnail({
       <motion.div
         className="absolute inset-0 flex items-center justify-center"
         variants={{
-          initial: { opacity: 0.7, scale: 1 },
+          initial: { opacity: 0.82, scale: 1 },
           hover: { opacity: 1, scale: 1.1 },
         }}
         transition={{ duration: 0.3 }}
       >
         <motion.div
-          className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple shadow-lg backdrop-blur-sm border border-white/20"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-slate-950/75 shadow-lg backdrop-blur-md border border-white/20"
           whileHover={{ scale: 1.15 }}
           whileTap={{ scale: 0.95 }}
         >
           <Play
-            size={32}
-            className="text-white fill-white ml-1"
+            size={22}
+            className="text-white fill-white ml-0.5"
             strokeWidth={1.5}
           />
         </motion.div>

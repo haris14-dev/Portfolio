@@ -17,9 +17,9 @@ export default function Navbar() {
 
   const navItems = [
     { name: 'About', href: '#about' },
+    { name: 'Work', href: '#projects' },
+    { name: 'Venture', href: '#venture' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Services', href: '#services' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -43,7 +43,7 @@ export default function Navbar() {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-dark-primary/92 backdrop-blur-xl border-b border-white/5 shadow-lg'
+          ? 'bg-dark-primary/88 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20'
           : 'bg-transparent'
       }`}
     >
@@ -53,9 +53,9 @@ export default function Navbar() {
           <a href="#home" className="flex items-center gap-2">
             <motion.div
               whileHover={{ scale: 1.1 }}
-              className="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-blue to-accent-purple flex items-center justify-center"
+              className="w-9 h-9 rounded-xl bg-white text-slate-950 flex items-center justify-center"
             >
-              <span className="text-white font-bold text-lg">HA</span>
+              <span className="font-bold text-sm tracking-tight">HA</span>
             </motion.div>
             <span className="hidden sm:inline font-bold text-white">Haris Asif</span>
           </a>
@@ -85,9 +85,9 @@ export default function Navbar() {
               href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-6 py-2 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-300"
+              className="px-5 py-2 rounded-lg bg-white text-slate-950 font-semibold hover:bg-accent-blue transition-colors duration-300"
             >
-              Hire Me
+              Let’s talk
             </motion.a>
           </div>
 
@@ -121,10 +121,10 @@ export default function Navbar() {
             ))}
             <a
               href="#contact"
-              className="block mt-4 px-4 py-2 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold text-center hover:shadow-lg"
+              className="block mt-4 px-4 py-2 rounded-lg bg-white text-slate-950 font-semibold text-center hover:bg-accent-blue transition-colors"
               onClick={() => setIsOpen(false)}
             >
-              Hire Me
+              Let’s talk
             </a>
           </motion.div>
         )}

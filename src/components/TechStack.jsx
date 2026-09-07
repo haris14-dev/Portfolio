@@ -64,7 +64,7 @@ export default function TechStack({
               : undefined
           }
           whileHover={{ scale: 1.08, y: -2 }}
-          className={`${styles.tagClass} font-medium rounded-full bg-gradient-to-r from-accent-blue/15 to-accent-purple/15 text-accent-blue border border-accent-blue/25 hover:border-accent-blue/50 transition-all cursor-default whitespace-nowrap backdrop-blur-sm inline-flex items-center h-fit`}
+          className={`${styles.tagClass} font-medium rounded-full bg-white/[0.035] text-slate-300 border border-white/10 hover:border-accent-blue/35 hover:text-accent-blue transition-all cursor-default whitespace-nowrap inline-flex items-center h-fit`}
         >
           {tag}
         </motion.span>

@@ -21,7 +21,7 @@ export default function Footer() {
     },
     {
       icon: Mail,
-      href: 'mailto:Harisasif761@gmail.com',
+      href: 'mailto:syxdotpk@gmail.com',
       label: 'Email',
     },
   ];
@@ -29,6 +29,7 @@ export default function Footer() {
   const quickLinks = [
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
+    { name: 'SYX AI', href: '#venture' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -45,13 +46,13 @@ export default function Footer() {
             viewport={{ once: true }}
           >
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-blue to-accent-purple flex items-center justify-center">
-                <span className="text-white font-bold">HA</span>
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                <span className="text-slate-950 font-bold">HA</span>
               </div>
               <span className="font-bold text-white">Haris Asif</span>
             </div>
             <p className="text-gray-400 text-sm">
-              AI & ML Engineer dedicated to building intelligent solutions that drive real business impact.
+              AI &amp; ML engineer building useful systems across voice, vision, recommendations and embedded intelligence.
             </p>
           </motion.div>
 
@@ -108,7 +109,7 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-dark-tertiary my-8" />
+        <div className="border-t border-white/10 my-8" />
 
         {/* Bottom */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
@@ -119,7 +120,7 @@ export default function Footer() {
             viewport={{ once: true }}
             className="text-gray-500 text-sm"
           >
-            © {currentYear} Haris Asif.
+            © {currentYear} Haris Asif. Built with React and a healthy suspicion of generic portfolio copy.
           </motion.p>
 
           <motion.button

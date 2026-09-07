@@ -29,7 +29,7 @@ export default function Projects() {
     {
       id: 1,
       title: 'AI-Powered Movie Recommendation Engine',
-      description: 'Developed a movie recommendation system using K-Means clustering to group similar content and suggest relevant movies. Achieved ~94% similarity accuracy based on content features.',
+      description: 'A content-based recommendation experience that clusters similar films and turns model output into a simple, explorable product.',
       video: '/projects/movie-recommender/demo.mp4',
       thumbnail: '/projects/movie-recommender/ss1.png',
       images: [
@@ -43,7 +43,7 @@ export default function Projects() {
     { 
       id: 2,
       title: 'Hirely',
-      description: 'Built a local services marketplace with an AI-powered chatbot to help users find relevant professionals. Focused on improving service discovery using NLP-based interaction.',
+      description: 'A local-services marketplace with conversational search, designed to help people describe a need and discover relevant professionals.',
       video: '/projects/hirely/demo.mp4',
       thumbnail: '/projects/hirely/ss1.png',
       images: [
@@ -58,7 +58,7 @@ export default function Projects() {
     {
       id: 3,
       title: 'Hand Gesture Detection',
-      description: 'Developed a real-time computer vision system detecting 3 hand gestures with 95% accuracy—enabling touchless interaction, reducing latency to <100ms, and creating intuitive human-computer interfaces for accessibility and healthcare applications.',
+      description: 'A real-time computer vision prototype that recognises hand gestures for touchless, intuitive human-computer interaction.',
       video: '/projects/gesture-detection/demo.mp4',
       thumbnail: '/projects/gesture-detection/ss1.png',
       images: [
@@ -72,7 +72,7 @@ export default function Projects() {
     {
       id: 4,
       title: 'Customer Churn Predictor',
-      description: 'A machine learning-powered system designed to identify customers who are likely to stop using a service. This project analyzes user behavior patterns, engagement metrics, and historical data to predict churn with high accuracy. By leveraging classification algorithms and feature engineering techniques, the model provides actionable insights that can help businesses improve customer retention strategies and reduce revenue loss. The solution includes data preprocessing, model training, evaluation, and a user-friendly interface for real-time predictions.',
+      description: 'An end-to-end classification project that transforms customer behaviour data into clear churn-risk predictions through a usable interface.',
       video: '/projects/churn-prediction/Demo.mp4',
       thumbnail: '/projects/churn-prediction/ss1.png',
       images: [
@@ -86,7 +86,7 @@ export default function Projects() {
     {
       id: 5,
       title: 'Tremor Detection System',
-      description: 'An intelligent detection system that uses sensor data to identify and analyze tremor patterns in real time. Built using machine learning techniques, this project processes motion signals (e.g., IMU/accelerometer data) to distinguish between normal and abnormal movements. The system focuses on accuracy and responsiveness, making it suitable for healthcare monitoring and assistive technology applications. It includes signal processing, feature extraction, and model training to deliver reliable tremor classification.',
+      description: 'An embedded ML system that processes motion-sensor signals to identify tremor patterns, combining signal processing, feature extraction and classification.',
       video: '/projects/tremor-detection/demo.mp4',
       thumbnail: '/projects/tremor-detection/ss1.png',
       images: [
@@ -100,7 +100,7 @@ export default function Projects() {
     {
       id: 6,
       title: 'Data Scraping Pipeline',
-      description: 'Engineered a robust data pipeline scraping 100K+ records daily from multiple sources with 99.8% reliability—leveraging intelligent error recovery, automatic retry logic, and reducing manual data collection by 95%.',
+      description: 'A resilient data-collection pipeline with retry logic, error recovery and structured processing across multiple sources.',
       video: '/projects/data-scraping/demo.mp4',
       thumbnail: '/projects/data-scraping/ss1.png',
       images: [
@@ -113,7 +113,7 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-20 md:py-32 bg-dark-secondary/50">
+    <section id="projects" className="py-20 md:py-28 bg-dark-secondary/55 border-y border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -123,15 +123,14 @@ export default function Projects() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="text-accent-blue font-semibold mb-2">CASE STUDIES</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Real Projects, Real Impact
+          <p className="eyebrow mb-5">SELECTED WORK</p>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em] mb-5">
+            Built to be used, not just presented
           </h2>
-          <p className="text-gray-300 max-w-2xl mx-auto text-lg">
-            Each project demonstrates how I solve complex problems at scale—from AI-powered recommendations 
-            to healthcare technology—with measurable business results and production-ready solutions.
+          <p className="text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">
+            A selection of applied work across recommendations, NLP, computer vision,
+            predictive modelling, data systems and embedded machine learning.
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-6" />
         </motion.div>
 
         {/* Projects Grid - Case Studies Layout */}
@@ -182,15 +181,15 @@ export default function Projects() {
           className="text-center mt-16"
         >
           <p className="text-gray-300 mb-6">
-            Ready to start your next project? Let's build something amazing together.
+            Have a useful problem and an unreasonable number of browser tabs?
           </p>
           <motion.a
             href="#contact"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-block px-8 py-3 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold hover:shadow-lg"
+            className="button-primary"
           >
-            Start a Project
+            Let’s compare notes
           </motion.a>
         </motion.div>
       </div>

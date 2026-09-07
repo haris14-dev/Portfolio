@@ -63,7 +63,7 @@ export default function ProjectCard({
         whileHover={{ y: -6 }}
         className="group h-full"
       >
-        <div className="h-full flex flex-col bg-gradient-to-br from-dark-secondary/70 to-dark-secondary/40 backdrop-blur border border-gray-700/30 rounded-xl shadow-lg hover:shadow-2xl hover:shadow-accent-blue/10 hover:border-accent-blue/40 transition-all duration-300 overflow-hidden">
+        <div className="h-full flex flex-col bg-dark-primary/70 backdrop-blur border border-white/10 rounded-2xl shadow-xl shadow-black/10 hover:shadow-2xl hover:shadow-black/20 hover:border-accent-blue/30 transition-all duration-300 overflow-hidden">
           
           {/* THUMBNAIL SECTION - No video loading */}
           <ProjectThumbnail
@@ -75,12 +75,12 @@ export default function ProjectCard({
           {/* CONTENT SECTION */}
           <div className="p-6 flex-grow flex flex-col">
             {/* Title */}
-            <h3 className="text-lg font-bold text-white mb-3 line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-accent-blue group-hover:to-accent-purple transition-all duration-300">
+            <h3 className="text-lg font-semibold text-white mb-3 line-clamp-2 group-hover:text-accent-blue transition-colors duration-300">
               {title}
             </h3>
 
             {/* Description - Impact statement */}
-            <p className="text-sm text-gray-300 mb-5 line-clamp-3 group-hover:text-gray-200 transition-colors duration-300 flex-grow">
+            <p className="text-sm text-slate-400 leading-relaxed mb-5 line-clamp-3 group-hover:text-slate-300 transition-colors duration-300 flex-grow">
               {description}
             </p>
 
@@ -88,16 +88,16 @@ export default function ProjectCard({
             <TechStack tech={tech} variant="card" gap="gap-1.5" />
 
             {/* Action Buttons */}
-            <div className="flex gap-2 pt-5 border-t border-gray-700/30 mt-2">
+            <div className="flex gap-2 pt-5 border-t border-white/10 mt-2">
               {/* Watch Demo Button */}
               {video && (
                 <motion.button
                   onClick={() => setIsModalOpen(true)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="flex-1 px-3 py-2 rounded-lg bg-gradient-to-r from-accent-blue/20 to-accent-purple/20 text-accent-blue font-semibold text-sm border border-accent-blue/30 hover:border-accent-blue/60 hover:from-accent-blue/30 hover:to-accent-purple/30 transition-all duration-300"
+                  className="flex-1 px-3 py-2 rounded-lg bg-accent-blue/10 text-accent-blue font-medium text-sm border border-accent-blue/20 hover:border-accent-blue/45 hover:bg-accent-blue/15 transition-all duration-300"
                 >
-                  ▶ Watch Demo
+                  View demo
                 </motion.button>
               )}
               
@@ -109,7 +109,7 @@ export default function ProjectCard({
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="flex-1 px-3 py-2 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold text-sm hover:shadow-lg transition-all duration-300"
+                  className="flex-1 px-3 py-2 rounded-lg bg-accent-blue text-slate-950 font-semibold text-sm hover:bg-white transition-colors duration-300"
                 >
                   Live Demo
                 </motion.a>
@@ -124,7 +124,7 @@ export default function ProjectCard({
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   title="View on GitHub"
-                  className="px-3 py-2 rounded-lg border border-gray-600 text-gray-300 font-semibold text-sm hover:border-accent-blue/50 hover:text-accent-blue transition-all duration-300"
+                  className="px-3 py-2 rounded-lg border border-white/15 text-slate-300 font-medium text-sm hover:border-accent-blue/40 hover:text-accent-blue transition-all duration-300"
                 >
                   GitHub
                 </motion.a>

@@ -10,30 +10,33 @@ export default function Contact() {
     message: '',
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Mailbox API - Contact form submission
     const mailboxUrl = `https://formspree.io/f/xeoqeqrq`;
+    setStatus('submitting');
 
-    fetch(mailboxUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    })
-      .then(() => {
-        setSubmitted(true);
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        setTimeout(() => setSubmitted(false), 5000);
-      })
-      .catch((err) => console.error('Form submission error:', err));
+    try {
+      const response = await fetch(mailboxUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) throw new Error('Message could not be sent.');
+
+      setStatus('success');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (error) {
+      console.error('Form submission error:', error);
+      setStatus('error');
+    }
   };
 
   const socialLinks = [
@@ -47,8 +50,8 @@ export default function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      href: 'mailto:Harisasif761@gmail.com',
-      value: 'Harisasif761@gmail.com',
+      href: 'mailto:syxdotpk@gmail.com',
+      value: 'syxdotpk@gmail.com',
     },
     {
       icon: Linkedin,
@@ -78,7 +81,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-dark-secondary/50 relative overflow-hidden">
+    <section id="contact" className="py-20 md:py-28 bg-dark-primary relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute top-20 right-0 w-96 h-96 bg-accent-blue/10 rounded-full blur-3xl opacity-20" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent-purple/10 rounded-full blur-3xl opacity-20" />
@@ -92,14 +95,13 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="text-accent-blue font-semibold mb-2">LET'S CONNECT</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Ready to build something impactful?
+          <p className="eyebrow mb-5">CONTACT</p>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em] mb-5">
+            Tell me what you’re building
           </h2>
-          <p className="text-gray-300 max-w-2xl mx-auto text-lg">
-            Whether you have a project to discuss, want to explore collaboration opportunities, or have a question—I'm here to help. Reach out instantly through your preferred channel.
+          <p className="text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">
+            AI product, voice workflow, ML collaboration or a useful problem that needs a thoughtful technical partner.
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-6" />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -112,9 +114,9 @@ export default function Contact() {
             className="space-y-8"
           >
             <motion.div variants={item}>
-              <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3>
-              <p className="text-gray-300 mb-8">
-                Choose your preferred way to connect. I'm available for consultations, project discussions, and collaboration opportunities.
+              <h3 className="text-2xl font-semibold text-white mb-4">Choose a channel</h3>
+              <p className="text-slate-400 mb-8 leading-relaxed">
+                Email is best for context. WhatsApp is best when the context is “can we talk?”
               </p>
             </motion.div>
 
@@ -133,7 +135,7 @@ export default function Contact() {
                   className={`flex items-center gap-4 p-6 rounded-2xl transition-all group backdrop-blur-sm ${
                     isWhatsApp
                       ? 'bg-gradient-to-br from-green-600/20 to-green-700/20 border border-green-600/40 hover:border-green-500/80'
-                      : 'bg-gradient-to-br from-dark-secondary/80 to-dark-tertiary/80 border border-dark-tertiary/60 hover:border-accent-blue/40'
+                      : 'bg-dark-secondary/70 border border-white/10 hover:border-accent-blue/35'
                   }`}
                 >
                   <div className={`w-14 h-14 rounded-xl flex items-center justify-center transition-all group-hover:shadow-lg ${
@@ -158,10 +160,10 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="p-8 rounded-2xl bg-gradient-to-br from-dark-secondary/80 to-dark-tertiary/80 border border-dark-tertiary/60 hover:border-accent-blue/30 transition-all backdrop-blur-sm shadow-xl"
+            className="p-7 sm:p-8 rounded-2xl bg-dark-secondary/75 border border-white/10 hover:border-accent-blue/25 transition-all backdrop-blur-sm shadow-xl shadow-black/15"
           >
-            <h3 className="text-2xl font-bold text-white mb-2">Send a Message</h3>
-            <p className="text-gray-400 mb-6">I'll respond within 24 hours.</p>
+            <h3 className="text-2xl font-semibold text-white mb-2">Send a message</h3>
+            <p className="text-slate-400 mb-6">A few useful details are better than a formal brief.</p>
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name */}
               <div>
@@ -230,24 +232,30 @@ export default function Contact() {
               {/* Submit Button */}
               <motion.button
                 type="submit"
+                disabled={status === 'submitting'}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all flex items-center justify-center gap-2"
+                className="w-full px-6 py-3 rounded-lg bg-white text-slate-950 font-semibold hover:bg-accent-blue transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait"
               >
                 <Send size={18} />
-                Send Message
+                {status === 'submitting' ? 'Sending…' : 'Send message'}
               </motion.button>
 
               {/* Success Message */}
-              {submitted && (
+              {status === 'success' && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   className="p-3 rounded-lg bg-green-500/20 border border-green-500/50 text-green-300 text-sm text-center"
                 >
-                  ✓ Message sent successfully! I'll get back to you soon.
+                  Message sent. I’ll get back to you soon.
                 </motion.div>
+              )}
+              {status === 'error' && (
+                <p className="text-sm text-rose-300 text-center">
+                  The form had a bad day. Please email me directly instead.
+                </p>
               )}
             </form>
           </motion.div>

@@ -1,112 +1,134 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Zap } from 'lucide-react';
-import { Meteors } from '../registry/magicui/meteors';
+import {
+  ArrowRight,
+  Brain,
+  Calendar,
+  FileText,
+  MessageSquare,
+  Phone,
+} from 'lucide-react';
+
+const capabilities = [
+  { icon: Phone, label: 'Voice AI' },
+  { icon: Brain, label: 'Applied ML' },
+  { icon: MessageSquare, label: 'NLP systems' },
+];
 
 export default function Hero() {
   const container = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
+      transition: { staggerChildren: 0.12, delayChildren: 0.15 },
     },
   };
 
   const item = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
+    hidden: { opacity: 0, y: 18 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.65 } },
   };
 
   return (
-    <section id="home" className="min-h-screen relative overflow-hidden pt-20 md:pt-0 flex items-center justify-center">
-      {/* Meteors background effect */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <Meteors number={30} />
-      </div>
-
-      {/* Background gradient effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-accent-blue/20 rounded-full blur-3xl opacity-20" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent-purple/20 rounded-full blur-3xl opacity-20" />
-      </div>
+    <section id="home" className="relative min-h-screen overflow-hidden pt-28 pb-20 flex items-center">
+      <div className="absolute inset-0 hero-grid pointer-events-none" />
+      <div className="absolute -top-48 right-0 w-[34rem] h-[34rem] bg-accent-blue/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-accent-purple/10 rounded-full blur-3xl pointer-events-none" />
 
       <motion.div
-        className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-[1.08fr_0.92fr] gap-14 lg:gap-20 items-center"
         variants={container}
         initial="hidden"
         animate="visible"
       >
-        {/* Badge */}
-        <motion.div variants={item} className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-accent-blue/10 to-accent-purple/10 border border-accent-blue/30">
-            <Zap size={16} className="text-accent-blue" />
-            <span className="text-sm text-gray-300">Available for opportunities</span>
-          </div>
-        </motion.div>
+        <div>
+          <motion.div variants={item} className="inline-flex items-center gap-2 mb-7 eyebrow">
+            <span className="status-dot" />
+            Haris Asif · AI &amp; ML Engineer
+          </motion.div>
 
-        {/* Main Headline */}
-        <motion.h1
-          variants={item}
-          className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight"
-        >
-          AI Engineer{' '}
-          <span className="bg-gradient-to-r from-accent-blue via-accent-purple to-accent-blue bg-clip-text text-transparent animate-pulse-glow">
-            Building Real-World ML Systems
-          </span>
-        </motion.h1>
-
-        {/* Strong value proposition */}
-        <motion.div variants={item} className="mb-8 px-4 sm:px-0">
-          <p className="text-xl md:text-2xl font-semibold text-accent-blue mb-3">
-            I solve problems, not just write code.
-          </p>
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Specialized in building production ML systems, computer vision applications, and intelligent automation 
-            that deliver measurable business impact—from concept to deployment.
-          </p>
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-          <motion.a
-            href="#projects"
-            whileHover={{ scale: 1.05, boxShadow: '0 30px 70px rgba(59, 130, 246, 0.4)' }}
-            whileTap={{ scale: 0.95 }}
-            className="px-10 py-4 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold flex items-center justify-center gap-2 hover:shadow-2xl transition-all group shadow-xl"
+          <motion.h1
+            variants={item}
+            className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.045em] leading-[1.02] mb-7"
           >
-            ✨ View Projects
-            <motion.div
-              className="inline-block"
-              animate={{ x: [0, 5, 0] }}
-              transition={{ repeat: Infinity, duration: 1.5 }}
-            >
-              <ArrowRight size={20} />
-            </motion.div>
-          </motion.a>
+            I build AI systems that move from{' '}
+            <span className="text-gradient">demo to real use.</span>
+          </motion.h1>
 
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.05, backgroundColor: 'rgba(139, 92, 246, 0.15)', borderColor: 'rgba(139, 92, 246, 0.8)' }}
-            whileTap={{ scale: 0.95 }}
-            className="px-10 py-4 rounded-lg border-2 border-accent-purple/40 text-white font-semibold hover:border-accent-purple/80 hover:text-accent-purple transition-all duration-300 flex items-center justify-center gap-2 hover:bg-accent-purple/5"
+          <motion.p
+            variants={item}
+            className="text-lg sm:text-xl text-slate-300/90 max-w-2xl leading-relaxed mb-9"
           >
-            💼 Hire Me
-          </motion.a>
-        </motion.div>
+            From voice automation and recommendation engines to computer vision and embedded ML,
+            I turn ambitious ideas into thoughtful, working products.
+          </motion.p>
 
-        {/* Stats - Trust Signals */}
-        <motion.div variants={item} className="grid grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto mt-8">
-          {[
-            { number: '6+', label: 'ML Projects' },
-            { number: '94%+', label: 'Avg Accuracy' },
-            { number: '100%', label: 'Delivery' },
-          ].map((stat, idx) => (
-            <div key={idx} className="text-center p-4 rounded-lg bg-gradient-to-br from-dark-secondary/40 to-dark-tertiary/40 border border-accent-blue/10 hover:border-accent-blue/30 transition-all">
-              <p className="text-xl md:text-3xl font-bold bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">
-                {stat.number}
-              </p>
-              <p className="text-xs md:text-sm text-gray-400 mt-2">{stat.label}</p>
+          <motion.div variants={item} className="flex flex-col sm:flex-row gap-3 mb-10">
+            <a href="#projects" className="button-primary group">
+              Explore selected work
+              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a href="#contact" className="button-secondary">
+              Start a conversation
+            </a>
+          </motion.div>
+
+          <motion.div variants={item} className="flex flex-wrap gap-3">
+            {capabilities.map(({ icon: Icon, label }) => (
+              <span key={label} className="capability-chip">
+                <Icon size={15} />
+                {label}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+
+        <motion.div variants={item} className="relative lg:pl-4">
+          <div className="absolute inset-10 bg-accent-blue/15 blur-3xl rounded-full" />
+          <div className="relative surface-card p-5 sm:p-7">
+            <div className="flex items-center justify-between pb-5 border-b border-white/10">
+              <div>
+                <p className="text-xs uppercase tracking-[0.18em] text-slate-500 mb-1">Currently building</p>
+                <h2 className="text-xl font-semibold">SYX AI</h2>
+              </div>
+              <span className="px-3 py-1.5 rounded-full text-xs text-accent-blue bg-accent-blue/10 border border-accent-blue/20">
+                Voice systems
+              </span>
             </div>
-          ))}
+
+            <div className="py-7">
+              <p className="text-sm text-slate-400 mb-4">A calmer front line for busy service businesses.</p>
+              <div className="voice-stage" aria-hidden="true">
+                {[18, 30, 46, 24, 58, 38, 66, 42, 24, 52, 34, 18].map((height, index) => (
+                  <motion.span
+                    key={index}
+                    style={{ height }}
+                    animate={{ scaleY: [0.55, 1, 0.65] }}
+                    transition={{ duration: 1.4, repeat: Infinity, delay: index * 0.07 }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-3">
+              {[
+                { icon: MessageSquare, label: 'Routine questions' },
+                { icon: Calendar, label: 'Appointment requests' },
+                { icon: FileText, label: 'Staff summaries' },
+              ].map(({ icon: Icon, label }) => (
+                <div key={label} className="mini-card">
+                  <Icon size={17} className="text-accent-blue" />
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+              <p className="text-xs text-slate-500">One venture inside a broader AI portfolio.</p>
+              <a href="#venture" className="text-sm text-white hover:text-accent-blue transition-colors whitespace-nowrap">
+                View venture →
+              </a>
+            </div>
+          </div>
         </motion.div>
       </motion.div>
     </section>

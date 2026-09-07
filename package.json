@@ -1,7 +1,7 @@
 {
   "name": "haris-portfolio",
   "version": "1.0.0",
-  "description": "Premium personal portfolio of Haris Asif - ML & DL Engineer",
+  "description": "Portfolio of Haris Asif — AI and machine learning engineer",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",

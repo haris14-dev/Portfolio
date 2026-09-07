@@ -7,11 +7,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        'dark-primary': '#0f0f0f',
-        'dark-secondary': '#1a1a1a',
-        'dark-tertiary': '#2d2d2d',
-        'accent-blue': '#3b82f6',
-        'accent-purple': '#8b5cf6',
+        'dark-primary': '#080b10',
+        'dark-secondary': '#0e131b',
+        'dark-tertiary': '#18212d',
+        'accent-blue': '#68dcff',
+        'accent-purple': '#8c9cff',
       },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-in-out',

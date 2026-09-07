@@ -8,16 +8,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f0f0f;
+  background: #080b10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+  background: #334155;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8b5cf6;
+  background: #68dcff;
 }
 
 /* Smooth scrolling */
@@ -38,6 +38,8 @@ html {
 /* Cursor effects */
 body {
   cursor: default;
+  background: #080b10;
+  color: #f8fafc;
 }
 
 a, button {
@@ -46,11 +48,96 @@ a, button {
 
 /* Selection styling */
 ::selection {
-  background-color: #3b82f6;
-  color: #0f0f0f;
+  background-color: #68dcff;
+  color: #080b10;
 }
 
 ::-moz-selection {
-  background-color: #3b82f6;
-  color: #0f0f0f;
+  background-color: #68dcff;
+  color: #080b10;
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] uppercase text-accent-blue;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-accent-blue to-accent-purple bg-clip-text text-transparent;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-accent-blue;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.025] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-accent-blue/40 hover:bg-accent-blue/[0.06];
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-white/10 bg-dark-secondary/80 shadow-2xl shadow-black/30 backdrop-blur-xl;
+  }
+
+  .capability-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.025] px-3 py-2 text-xs text-slate-400;
+  }
+
+  .mini-card {
+    @apply flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] p-3 text-xs text-slate-400;
+  }
+
+  .venture-step {
+    @apply rounded-xl border border-white/10 bg-dark-primary/40 p-5 transition-colors hover:border-accent-blue/25 hover:bg-dark-primary/70;
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black 15%, transparent 92%);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #68dcff;
+  box-shadow: 0 0 0 5px rgba(104, 220, 255, .08), 0 0 20px rgba(104, 220, 255, .5);
+}
+
+.voice-stage {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(circle at center, rgba(104,220,255,.12), transparent 62%),
+    rgba(255,255,255,.018);
+}
+
+.voice-stage span {
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #8c9cff, #68dcff);
+  transform-origin: center;
+  box-shadow: 0 0 14px rgba(104,220,255,.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

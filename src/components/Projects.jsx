@@ -1,35 +1,13 @@
+import { useCallback, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
-import ProjectCard from './ProjectCard';
+import { ArrowUpRight, ArrowLeft, ArrowRight, Play } from 'lucide-react';
+import ProjectDetailsModal from './ProjectDetailsModal';
 
-/**
- * OPTIMIZED Projects Component
- * 
- * PERFORMANCE FEATURES:
- * - Pagination: Only renders PROJECTS_PER_PAGE items initially
- * - Load More: Users can load additional projects on demand
- * - Reduced Initial Render: Fewer DOM nodes on page load
- * - Smooth animations: Staggered reveal of paginated items
- * - Mobile friendly: Responsive project grid
- * 
- * IMPACT:
- * - Reduces initial JavaScript parsing by ~50%
- * - Fewer intersection observers initially (only visible cards)
- * - Lazy rendering of offscreen projects
- */
-
-const PROJECTS_PER_PAGE = 6; // Show 6 projects initially (2 rows)
-
-export default function Projects() {
-  const [displayCount, setDisplayCount] = useState(PROJECTS_PER_PAGE);
-
-  // All projects with media (Movie Recommender is featured in the grid)
-  // OPTIMIZED: Now includes thumbnail images for lazy loading + watches demo modal
-  const allProjects = [
+const allProjects = [
     {
       id: 1,
       title: 'AI-Powered Movie Recommendation Engine',
-      description: 'Developed a movie recommendation system using K-Means clustering to group similar content and suggest relevant movies. Achieved ~94% similarity accuracy based on content features.',
+      description: 'A content-based recommendation experience that clusters similar films and turns model output into a simple, explorable product.',
       video: '/projects/movie-recommender/demo.mp4',
       thumbnail: '/projects/movie-recommender/ss1.png',
       images: [
@@ -43,7 +21,7 @@ export default function Projects() {
     { 
       id: 2,
       title: 'Hirely',
-      description: 'Built a local services marketplace with an AI-powered chatbot to help users find relevant professionals. Focused on improving service discovery using NLP-based interaction.',
+      description: 'A local-services marketplace with conversational search, designed to help people describe a need and discover relevant professionals.',
       video: '/projects/hirely/demo.mp4',
       thumbnail: '/projects/hirely/ss1.png',
       images: [
@@ -58,7 +36,7 @@ export default function Projects() {
     {
       id: 3,
       title: 'Hand Gesture Detection',
-      description: 'Developed a real-time computer vision system detecting 3 hand gestures with 95% accuracy—enabling touchless interaction, reducing latency to <100ms, and creating intuitive human-computer interfaces for accessibility and healthcare applications.',
+      description: 'A real-time computer vision prototype that recognises hand gestures for touchless, intuitive human-computer interaction.',
       video: '/projects/gesture-detection/demo.mp4',
       thumbnail: '/projects/gesture-detection/ss1.png',
       images: [
@@ -72,7 +50,7 @@ export default function Projects() {
     {
       id: 4,
       title: 'Customer Churn Predictor',
-      description: 'A machine learning-powered system designed to identify customers who are likely to stop using a service. This project analyzes user behavior patterns, engagement metrics, and historical data to predict churn with high accuracy. By leveraging classification algorithms and feature engineering techniques, the model provides actionable insights that can help businesses improve customer retention strategies and reduce revenue loss. The solution includes data preprocessing, model training, evaluation, and a user-friendly interface for real-time predictions.',
+      description: 'An end-to-end classification project that transforms customer behaviour data into clear churn-risk predictions through a usable interface.',
       video: '/projects/churn-prediction/Demo.mp4',
       thumbnail: '/projects/churn-prediction/ss1.png',
       images: [
@@ -86,7 +64,7 @@ export default function Projects() {
     {
       id: 5,
       title: 'Tremor Detection System',
-      description: 'An intelligent detection system that uses sensor data to identify and analyze tremor patterns in real time. Built using machine learning techniques, this project processes motion signals (e.g., IMU/accelerometer data) to distinguish between normal and abnormal movements. The system focuses on accuracy and responsiveness, making it suitable for healthcare monitoring and assistive technology applications. It includes signal processing, feature extraction, and model training to deliver reliable tremor classification.',
+      description: 'An embedded ML system that processes motion-sensor signals to identify tremor patterns, combining signal processing, feature extraction and classification.',
       video: '/projects/tremor-detection/demo.mp4',
       thumbnail: '/projects/tremor-detection/ss1.png',
       images: [
@@ -100,7 +78,7 @@ export default function Projects() {
     {
       id: 6,
       title: 'Data Scraping Pipeline',
-      description: 'Engineered a robust data pipeline scraping 100K+ records daily from multiple sources with 99.8% reliability—leveraging intelligent error recovery, automatic retry logic, and reducing manual data collection by 95%.',
+      description: 'A resilient data-collection pipeline with retry logic, error recovery and structured processing across multiple sources.',
       video: '/projects/data-scraping/demo.mp4',
       thumbnail: '/projects/data-scraping/ss1.png',
       images: [
@@ -111,89 +89,63 @@ export default function Projects() {
       demo: null,
     },
   ];
+const labels = [
+  ['Movie recommender', 'Recommendation systems'],
+  ['Hirely', 'NLP · Product engineering'],
+  ['Gesture detection', 'Computer vision'],
+  ['Churn prediction', 'Predictive modelling'],
+  ['Tremor detection', 'Embedded machine learning'],
+  ['Data pipeline', 'Data engineering'],
+];
 
+export default function Projects() {
+  const [selected, setSelected] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false);
+  const tabs = useRef([]);
+  const project = allProjects[selected];
+  const closeModal = useCallback(() => setModalOpen(false), []);
+  const step = (direction) => setSelected((value) => (value + direction + allProjects.length) % allProjects.length);
+  const onTabKeyDown = (event, index) => {
+    let next;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % allProjects.length;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + allProjects.length) % allProjects.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = allProjects.length - 1;
+    if (next !== undefined) { event.preventDefault(); setSelected(next); tabs.current[next]?.focus(); }
+  };
   return (
-    <section id="projects" className="py-20 md:py-32 bg-dark-secondary/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <p className="text-accent-blue font-semibold mb-2">CASE STUDIES</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Real Projects, Real Impact
-          </h2>
-          <p className="text-gray-300 max-w-2xl mx-auto text-lg">
-            Each project demonstrates how I solve complex problems at scale—from AI-powered recommendations 
-            to healthcare technology—with measurable business results and production-ready solutions.
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-6" />
-        </motion.div>
-
-        {/* Projects Grid - Case Studies Layout */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-            },
-          }}
-        >
-          {/* PERFORMANCE: Only render paginated projects */}
-          {allProjects.slice(0, displayCount).map((project) => (
-            <ProjectCard key={project.id} {...project} />
-          ))}
-        </motion.div>
-
-        {/* Load More Button - PERFORMANCE: Shows only if more projects exist */}
-        {displayCount < allProjects.length && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="flex justify-center mt-12"
-          >
-            <motion.button
-              onClick={() => setDisplayCount((prev) => Math.min(prev + PROJECTS_PER_PAGE, allProjects.length))}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-6 py-3 rounded-lg border-2 border-accent-blue text-accent-blue font-semibold hover:bg-accent-blue/10 transition-all duration-300"
-            >
-              Load More Projects ({allProjects.length - displayCount} remaining)
-            </motion.button>
-          </motion.div>
-        )}
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mt-16"
-        >
-          <p className="text-gray-300 mb-6">
-            Ready to start your next project? Let's build something amazing together.
-          </p>
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-block px-8 py-3 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold hover:shadow-lg"
-          >
-            Start a Project
-          </motion.a>
-        </motion.div>
+    <section id="projects" className="work-section section-space">
+      <div className="page-width">
+        <div className="work-heading">
+          <div><p className="mono section-label">01 — Selected work</p><h2 className="editorial-heading">Less theory.<br /><em>More “try it”.</em></h2></div>
+          <p>Six projects across machine learning, vision and product engineering. Pick one to explore.</p>
+        </div>
+        <div className="project-explorer">
+          <div className="project-index" role="tablist" aria-label="Selected projects" aria-orientation="vertical">
+            {labels.map(([title, category], index) => (
+              <button key={title} type="button" role="tab" id={'project-tab-' + index} aria-controls={'project-panel-' + index} aria-selected={selected === index} tabIndex={selected === index ? 0 : -1} ref={(element) => { tabs.current[index] = element; }} onKeyDown={(event) => onTabKeyDown(event, index)} onClick={() => setSelected(index)} className="project-tab">
+                <span className="mono">0{index + 1}</span><span className="project-tab-title">{title}<small>{category}</small></span><ArrowUpRight size={17} />
+              </button>
+            ))}
+          </div>
+          <div id={'project-panel-' + selected} role="tabpanel" aria-labelledby={'project-tab-' + selected} tabIndex={0}>
+            <motion.div key={project.id} initial={{ opacity: .6, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3 }}>
+              <button type="button" className="project-screen" onClick={() => setModalOpen(true)} aria-label={'Open ' + labels[selected][0] + ' demo and screenshots'}>
+                <img src={project.thumbnail} alt={project.title + ' interface'} loading="lazy" width="1440" height="900" />
+                <span className="project-open"><Play size={14} /> View project</span>
+              </button>
+              <div className="project-caption">
+                <div><p className="mono">{labels[selected][1]}</p><h3>{labels[selected][0]}</h3></div>
+                <div className="project-counter"><button type="button" className="icon-button" onClick={() => step(-1)} aria-label="Previous project"><ArrowLeft size={18} /></button><button type="button" className="icon-button" onClick={() => step(1)} aria-label="Next project"><ArrowRight size={18} /></button></div>
+              </div>
+              <p className="project-description">{project.description}</p>
+              <p className="project-tags mono">{project.tech.join(' / ')}</p>
+            </motion.div>
+          </div>
+        </div>
+        <div className="work-bottom"><span className="mono">Source code, screen recordings &amp; experiments</span><a href="https://github.com/haris14-dev" target="_blank" rel="noopener noreferrer">More on GitHub <ArrowUpRight size={16} /></a></div>
       </div>
+      {modalOpen && <ProjectDetailsModal {...project} onClose={closeModal} />}
     </section>
   );
 }

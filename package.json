@@ -1,7 +1,7 @@
 {
   "name": "haris-portfolio",
   "version": "1.0.0",
-  "description": "Premium personal portfolio of Haris Asif - ML & DL Engineer",
+  "description": "Portfolio of Haris Asif — AI and machine learning engineer",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",
@@ -13,6 +13,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "dev": "node scripts/dev.cjs",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

@@ -102,7 +102,7 @@
         <div class="price-wrap">
           <div class="price-card">
             <span class="price-tag">First three projects</span>
-            <div class="price">$199 <small>one-time build</small></div>
+            <div class="price">$349 <small>one-time build</small></div>
             <p class="price-note">One-page website for a local service business.</p>
             <ul class="includes">
               <li>Custom, mobile-first one-page design</li>
@@ -153,7 +153,7 @@
             <a class="contact-link" href="mailto:Harisasif761@gmail.com"><span>✉</span> Harisasif761@gmail.com</a>
           </div>
         </div>
-        <form action="https://formspree.io/f/xeoqeqrq" method="POST">
+        <form id="contact-form">
           <label>Your name<input type="text" name="name" placeholder="Name" required></label>
           <label>Business name<input type="text" name="business" placeholder="Your business" required></label>
           <label>Email address<input type="email" name="email" placeholder="you@business.com" required></label>
@@ -161,11 +161,28 @@
           <label>What do you need?<textarea name="message" placeholder="Tell me what your business does and which services you want customers to enquire about." required></textarea></label>
           <input type="hidden" name="_subject" value="New website preview request">
           <button class="btn btn-primary" type="submit">Request my free preview ↗</button>
-          <p class="form-note">No payment details required. Your enquiry goes to the email inbox connected to this contact form.</p>
+          <p class="form-note">No payment details required. Submitting opens a pre-filled email in your email app.</p>
         </form>
       </div>
     </section>
   </main>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const subject = "Website preview request: " + (data.get("business") || "Local business");
+      const body = [
+        "Name: " + (data.get("name") || ""),
+        "Business: " + (data.get("business") || ""),
+        "Email: " + (data.get("email") || ""),
+        "Website / Google profile: " + (data.get("website") || "Not provided"),
+        "",
+        "What they need:",
+        data.get("message") || ""
+      ].join("\\n");
+      window.location.href = "mailto:Harisasif761@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  </script>
   <footer class="footer">
     <div class="wrap footer-inner"><span>© 2026 Haris Asif · Small business websites</span><span>Built around clarity, trust, and easy contact.</span></div>
   </footer>
